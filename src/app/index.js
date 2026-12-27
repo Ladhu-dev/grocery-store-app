@@ -23,19 +23,16 @@ export default function WelcomeScreen() {
       <View style={styles.content}>
         {/* Top Logo */}
         <View style={styles.topHeader}>
-          <View style={[styles.logoIconBox, { backgroundColor: colors.primary }]}>
-            <Ionicons name="basket" size={26} color="#FFFFFF" />
+          <View>
+          <Image
+            source={require('../assets/images/Logo.png')} resizeMode="contain" style={styles.logoImage}/>
           </View>
           <Text style={[styles.appName, { color: theme.text }]}>FreshMart</Text>
         </View>
 
         {/* Hero Artwork */}
         <View style={styles.heroWrapper}>
-          <Image
-            source={require('../assets/images/banner_offer.png')}
-            style={styles.heroImage}
-            resizeMode="contain"
-          />
+          <Image source={require('../assets/images/banner_offer.png')} style={styles.heroImage} resizeMode="contain"/>
         </View>
 
         {/* Headlines & Features */}
@@ -93,9 +90,10 @@ const styles = StyleSheet.create({
   heroWrapper: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: 260,
+    height: 400,
   },
   heroImage: { width: width * 0.8, height: '100%' },
+  logoImage: { width: 50, height: 50 },
   headlineBox: { alignItems: 'center' },
   mainHeadline: {
     fontSize: 26,

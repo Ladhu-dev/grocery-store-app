@@ -20,26 +20,26 @@ export default function CartScreen() {
   const [cartItems, setCartItems] = useState([
     {
       id: 'c-1',
-      name: 'Tomato',
+      name: 'Farm Fresh Tomato',
       shelf: 'Shelf 1',
       qty: 2,
-      price: 22,
+      price: 480,
       image: productImages['p-tomato'],
     },
     {
       id: 'c-2',
-      name: 'Spinach',
+      name: 'Gotukola Bunch',
       shelf: 'Shelf 1',
       qty: 1,
-      price: 35,
+      price: 100,
       image: productImages['p-spinach'],
     },
     {
       id: 'c-3',
-      name: 'Milk',
+      name: 'Fresh Milk',
       shelf: 'Shelf 2',
       qty: 1,
-      price: 28,
+      price: 520,
       image: productImages['p-milk'],
     },
   ]);
@@ -136,7 +136,7 @@ export default function CartScreen() {
                   <View style={styles.shelfTag}>
                     <Text style={styles.shelfTagText}>{item.shelf}</Text>
                   </View>
-                  <Text style={[styles.itemPrice, { color: colors.primaryDark }]}>₹{item.price}</Text>
+                  <Text style={[styles.itemPrice, { color: colors.primaryDark }]}>Rs. {item.price}</Text>
                 </View>
 
                 {/* Stepper */}
@@ -159,19 +159,19 @@ export default function CartScreen() {
 
             <View style={styles.summaryRow}>
               <Text style={[styles.summaryLabel, { color: theme.subText }]}>Subtotal</Text>
-              <Text style={[styles.summaryValue, { color: theme.text }]}>₹{subtotal}</Text>
+              <Text style={[styles.summaryValue, { color: theme.text }]}>Rs. {subtotal}</Text>
             </View>
 
             <View style={styles.summaryRow}>
               <Text style={[styles.summaryLabel, { color: theme.subText }]}>Delivery Fee</Text>
-              <Text style={[styles.summaryValue, { color: colors.primary }]}>₹{deliveryFee}</Text>
+              <Text style={[styles.summaryValue, { color: colors.primary }]}>Rs. {deliveryFee}</Text>
             </View>
 
             <View style={[styles.divider, { backgroundColor: theme.divider }]} />
 
             <View style={styles.summaryRow}>
               <Text style={[styles.totalLabel, { color: theme.text }]}>Total to Pay</Text>
-              <Text style={[styles.totalValue, { color: colors.primaryDark }]}>₹{total}</Text>
+              <Text style={[styles.totalValue, { color: colors.primaryDark }]}>Rs. {total}</Text>
             </View>
           </View>
 
@@ -181,7 +181,7 @@ export default function CartScreen() {
             onPress={() => router.push('/checkout')}
             activeOpacity={0.85}
           >
-            <Text style={styles.checkoutBtnText}>Proceed to Checkout (₹{total})</Text>
+            <Text style={styles.checkoutBtnText}>Proceed to Checkout (Rs. {total})</Text>
             <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
           </TouchableOpacity>
         </ScrollView>

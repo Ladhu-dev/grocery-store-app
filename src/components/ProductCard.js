@@ -29,7 +29,7 @@ export default function ProductCard({ product, count = 0, onIncrement, onDecreme
         <Text style={[styles.weight, { color: theme.subText }]}>{product.weight}</Text>
 
         <View style={styles.bottomRow}>
-          <Text style={[styles.price, { color: theme.text }]}>₹{product.price}</Text>
+          <Text style={[styles.price, { color: theme.text }]}>Rs. {String(product.price).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</Text>
 
           {count === 0 ? (
             <TouchableOpacity

@@ -7,6 +7,9 @@ export const productImages = {
   'p-maggi': require('./product_maggi.png'),
   'p-apple': require('./product_apple.png'),
   'p-onion': require('./product_onion.png'),
+  'p-banana': require('./product_banana.png'),
+  'p-rice': require('./product_rice.png'),
+  'p-coconut': require('./product_coconut.png'),
 };
 
 export const getProductImage = (id) => productImages[id] || productImages['p-potato'];

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { colors, radius, useTheme } from '../theme';
+import { storeImages } from '../assets/storeImages';
 
 export default function StoreCard({ store }) {
   const router = useRouter();
@@ -16,7 +17,7 @@ export default function StoreCard({ store }) {
     >
       <View style={styles.imageBox}>
         <Image
-          source={require('../assets/images/store_more.png')}
+          source={storeImages[store.image]}
           style={styles.image}
           resizeMode="cover"
         />

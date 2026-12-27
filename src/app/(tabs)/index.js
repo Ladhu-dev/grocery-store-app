@@ -22,7 +22,7 @@ export default function ExploreScreen() {
 
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [cartQuantities, setCartQuantities] = useState({ 'p-potato': 1, 'p-tomato': 2 });
+  const [cartQuantities, setCartQuantities] = useState({ 'p-potato': 0, 'p-tomato': 0 });
 
   const filteredStores = storesData.filter((s) =>
     s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -57,7 +57,7 @@ export default function ExploreScreen() {
               <Text style={styles.offerTitle}>Get cashback up to 30% for all transaction</Text>
             </View>
             <Image
-              source={require('../../assets/images/banner_offer.png')}
+              source={require('../../assets/images/january_offer.png')}
               style={styles.offerImage}
               resizeMode="contain"
             />
@@ -127,7 +127,7 @@ export default function ExploreScreen() {
           <View style={{ flex: 1 }}>
             <Text style={[styles.pathTitle, { color: theme.text }]}>In-Store Smart Pathfinding</Text>
             <Text style={[styles.pathSub, { color: theme.subText }]}>
-              Navigate directly to Maggi, Spinach & Milk shelf by shelf
+              Get the quickest route to every item on your list, shelf by shelf
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={theme.subText} />
@@ -193,9 +193,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: 6,
   },
-  offerTagText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
-  offerTitle: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', lineHeight: 20 },
-  offerImage: { width: 100, height: 100 },
+  offerTagText: { color: '#FFFFFF', fontSize: 11, fontWeight: '650' },
+  offerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700', lineHeight: 20, letterSpacing: 0.2 },
+  offerImage: { width: 100, height: 100, borderRadius: 16 },
   safetyWrapper: { paddingHorizontal: 16, marginTop: 12 },
   safetyCard: {
     flexDirection: 'row',

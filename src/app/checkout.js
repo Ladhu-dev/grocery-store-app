@@ -243,7 +243,7 @@ export default function CheckoutScreen() {
         <View style={[styles.bottomBar, { backgroundColor: theme.surface, borderTopColor: theme.divider }]}>
           <View>
             <Text style={[styles.subLabel, { color: theme.subText }]}>Total to Pay</Text>
-            <Text style={[styles.totalPrice, { color: colors.primaryDark }]}>₹105</Text>
+            <Text style={[styles.totalPrice, { color: colors.primaryDark }]}>Rs. 1600</Text>
           </View>
 
           <TouchableOpacity

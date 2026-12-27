@@ -1,9 +1,9 @@
 export const userProfile = {
-  name: 'Sanjeev Gupta',
-  email: 'sanjeev.gupta@example.com',
-  phone: '+91 98450 12345',
+  name: 'Kasun Perera',
+  email: 'kasun.perera@example.com',
+  phone: '+94 77 123 4567',
   avatar: 'avatar_user.png',
-  defaultAddress: 'Mantri Square, Near Columbia Asia Hospital, Bangalore - 560102',
+  defaultAddress: 'No. 25, Temple Road, Nugegoda, Colombo',
 };
 
 export const categoriesData = [
@@ -14,174 +14,54 @@ export const categoriesData = [
   { id: 'cat-util', name: 'Utilities', icon: 'cube-outline', localImage: 'cat_utilities.png' },
 ];
 
+const store = (id, name, location, fullAddress, distance, hours, discount, rating, image, count) => ({
+  id, name, location, fullAddress, distance,
+  deliveryTime: `${hours} Hour Delivery`,
+  discount, rating, image,
+  productsCount: `${count}+ Products`,
+});
+
 export const storesData = [
-  {
-    id: 'store-more',
-    name: 'More Mega Store',
-    location: 'Bellandur',
-    fullAddress: 'Market Square Mall, 3rd and 4th Floor, Bellandur, Bangalore',
-    distance: '3 km',
-    deliveryTime: '2 Hour Delivery',
-    discount: null,
-    rating: 4.8,
-    image: 'store_more.png',
-    productsCount: '240+ Products',
-  },
-  {
-    id: 'store-village',
-    name: 'Village Hypermarket',
-    location: 'HSR Layout',
-    fullAddress: 'Sector 2, HSR Layout, Near BDA Complex, Bangalore',
-    distance: '5 km',
-    deliveryTime: '2 Hour Delivery',
-    discount: '10% off',
-    rating: 4.6,
-    image: 'store_village.png',
-    productsCount: '180+ Products',
-  },
-  {
-    id: 'store-namdhari',
-    name: 'Simpli Namdhari’s',
-    location: 'Sarjapur',
-    fullAddress: 'Sarjapur Main Road, Opposite Wipro Gate 2, Bangalore',
-    distance: '4 km',
-    deliveryTime: '1 Hour Delivery',
-    discount: null,
-    rating: 4.9,
-    image: 'store_namdhari.png',
-    productsCount: '150+ Products',
-  },
-  {
-    id: 'store-nilgiris',
-    name: 'Nilgiris 1905',
-    location: 'Indiranagar',
-    fullAddress: '100 Feet Rd, HAL 2nd Stage, Indiranagar, Bangalore',
-    distance: '6 km',
-    deliveryTime: '3 Hour Delivery',
-    discount: '5% off',
-    rating: 4.7,
-    image: 'store_nilgiris.png',
-    productsCount: '210+ Products',
-  },
+  store('store-lanka', 'Lanka Fresh Mart', 'Nugegoda', 'High Level Road, Nugegoda, Colombo', '3 km', 2, null, 4.8, 'store_lanka.png', 240),
+  store('store-yarl', 'Yarl Super City', 'Jaffna', 'Hospital Road, Jaffna', '5 km', 2, '10% off', 4.6, 'store_yarl.png', 180),
+  store('store-hill', 'Hill Country Grocers', 'Kandy', 'Peradeniya Road, Kandy', '4 km', 1, null, 4.9, 'store_hill.png', 150),
+  store('store-vanni', 'Vanni Food Centre', 'Kilinochchi', 'A9 Road, Kilinochchi', '6 km', 3, '5% off', 4.7, 'store_vanni.png', 210),
 ];
+
+// Prices are made-up sample values in LKR
+const product = (key, name, shelf, weight, price, category) => ({
+  id: `p-${key}`, name, shelf, weight, price, category,
+  image: `product_${key}.png`,
+  inStock: true,
+});
 
 export const productsData = [
-  {
-    id: 'p-potato',
-    name: 'Fresh Potato',
-    shelf: 'Shelf 1',
-    weight: '500 gms',
-    price: 35,
-    category: 'Vegetables',
-    image: 'product_potato.png',
-    inStock: true,
-  },
-  {
-    id: 'p-tomato',
-    name: 'Farm Fresh Tomato',
-    shelf: 'Shelf 1',
-    weight: '1 kg',
-    price: 22,
-    category: 'Vegetables',
-    image: 'product_tomato.png',
-    inStock: true,
-  },
-  {
-    id: 'p-spinach',
-    name: 'Palak / Spinach',
-    shelf: 'Shelf 1',
-    weight: '250 gms',
-    price: 35,
-    category: 'Vegetables',
-    image: 'product_spinach.png',
-    inStock: true,
-  },
-  {
-    id: 'p-milk',
-    name: 'Nandini GoodLife Milk',
-    shelf: 'Shelf 2',
-    weight: '1 Litre',
-    price: 28,
-    category: 'Dairy',
-    image: 'product_milk.png',
-    inStock: true,
-  },
-  {
-    id: 'p-maggi',
-    name: 'Maggi 2-Minute Noodles',
-    shelf: 'Shelf 1',
-    weight: 'Pack of 4',
-    price: 48,
-    category: 'Utilities',
-    image: 'product_maggi.png',
-    inStock: true,
-  },
-  {
-    id: 'p-apple',
-    name: 'Royal Gala Apple',
-    shelf: 'Shelf 3',
-    weight: '4 pcs',
-    price: 95,
-    category: 'Fruits',
-    image: 'product_apple.png',
-    inStock: true,
-  },
-  {
-    id: 'p-onion',
-    name: 'Fresh Onion',
-    shelf: 'Shelf 2',
-    weight: '1 kg',
-    price: 30,
-    category: 'Vegetables',
-    image: 'product_onion.png',
-    inStock: true,
-  },
+  product('potato', 'Nuwara Eliya Potato', 'Shelf 1', '500 g', 220, 'Vegetables'),
+  product('tomato', 'Farm Fresh Tomato', 'Shelf 1', '1 kg', 480, 'Vegetables'),
+  product('spinach', 'Gotukola Bunch', 'Shelf 1', '250 g', 100, 'Vegetables'),
+  product('milk', 'Fresh Milk', 'Shelf 2', '1 Litre', 520, 'Dairy'),
+  product('maggi', 'Maggi Noodles', 'Shelf 1', 'Pack of 4', 360, 'Utilities'),
+  product('apple', 'Red Apple', 'Shelf 3', '4 pcs', 600, 'Fruits'),
+  product('onion', 'Big Onion', 'Shelf 2', '1 kg', 320, 'Vegetables'),
+  product('banana', 'Ambul Banana', 'Shelf 3', '1 kg', 280, 'Fruits'),
+  product('rice', 'Samba Rice', 'Shelf 4', '5 kg', 1350, 'Utilities'),
+  product('coconut', 'Coconut', 'Shelf 2', '1 pc', 180, 'Vegetables'),
 ];
 
+const order = (n, number, storeName, items, date, total, logo) => ({
+  id: `ord-${n}`, orderNumber: `ORD-${number}`, storeName,
+  itemsSummary: `${items} Items`, date,
+  totalPrice: `Rs. ${total}`,
+  status: 'Delivered', storeLogo: logo,
+});
+
 export const pastOrdersData = [
-  {
-    id: 'ord-1',
-    orderNumber: 'ORD-89420',
-    storeName: 'Village Hypermarket',
-    itemsSummary: '03 Items',
-    date: '10 May',
-    totalPrice: '₹145',
-    status: 'Delivered',
-    storeLogo: 'store_village.png',
-  },
-  {
-    id: 'ord-2',
-    orderNumber: 'ORD-87115',
-    storeName: 'Nilgiris',
-    itemsSummary: '20 Items',
-    date: '05 May',
-    totalPrice: '₹890',
-    status: 'Delivered',
-    storeLogo: 'store_nilgiris.png',
-  },
-  {
-    id: 'ord-3',
-    orderNumber: 'ORD-84302',
-    storeName: 'More Mega Store',
-    itemsSummary: '03 Items',
-    date: '30 April',
-    totalPrice: '₹210',
-    status: 'Delivered',
-    storeLogo: 'store_more.png',
-  },
+  order(1, 89420, 'Yarl Super City', '03', '10 Dec', '1,240', 'store_yarl.png'),
+  order(2, 87115, 'Vanni Food Centre', '20', '05 Dec', '8,750', 'store_vanni.png'),
+  order(3, 84302, 'Lanka Fresh Mart', '03', '30 Nov', '1,980', 'store_lanka.png'),
 ];
 
 export const deliveryAddresses = [
-  {
-    id: 'addr-home',
-    title: 'Address: Home',
-    address: 'Mantri Square, Near Columbia Asia Hospital, Bangalore - 560102',
-    isDefault: true,
-  },
-  {
-    id: 'addr-office',
-    title: 'Address: Office',
-    address: 'HAL 3rd Stage, Indiranagar, Near Empire Hotel, Bangalore - 560037',
-    isDefault: false,
-  },
+  { id: 'addr-home', title: 'Address: Home', address: 'No. 25, Temple Road, Nugegoda, Colombo', isDefault: true },
+  { id: 'addr-office', title: 'Address: Office', address: 'No. 110, Galle Road, Colombo 03', isDefault: false },
 ];

@@ -14,6 +14,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { colors, radius, useTheme } from '../theme';
 import { storesData, productsData } from '../data';
 import ProductCard from '../components/ProductCard';
+import { storeImages } from '../assets/storeImages';
 
 export default function StoreDetailScreen() {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function StoreDetailScreen() {
         {/* Store Profile Card (Sketch: Particular store details) */}
         <View style={[styles.storeCard, { backgroundColor: theme.surface, borderColor: theme.cardBorder }]}>
           <Image
-            source={require('../assets/images/store_more.png')}
+            source={storeImages[store.image]}
             style={styles.storeHeroThumb}
           />
           <View style={styles.storeHeaderInfo}>
@@ -128,7 +129,7 @@ export default function StoreDetailScreen() {
       <View style={[styles.bottomBar, { backgroundColor: theme.surface, borderTopColor: theme.divider }]}>
         <View>
           <Text style={[styles.barItemsCount, { color: theme.subText }]}>2 Items Added</Text>
-          <Text style={[styles.barTotal, { color: colors.primaryDark }]}>₹70 Subtotal</Text>
+          <Text style={[styles.barTotal, { color: colors.primaryDark }]}>Rs. 320 Subtotal</Text>
         </View>
 
         <TouchableOpacity

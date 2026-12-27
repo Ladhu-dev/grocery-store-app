@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { colors, radius, useTheme } from '../theme';
@@ -17,12 +17,12 @@ export default function Header({
     <View style={[styles.container, { backgroundColor: theme.surface }]}>
       <View style={styles.topRow}>
         <View style={styles.brandContainer}>
-          <View style={[styles.brandIconBox, { backgroundColor: colors.primary }]}>
-            <Ionicons name="basket" size={18} color="#FFFFFF" />
+          <View>
+            <Image source={require('../assets/images/Logo.png')} resizeMode="contain" style={styles.logoImage}/>
           </View>
           <View>
             <Text style={[styles.appName, { color: theme.text }]}>FreshMart</Text>
-            <Text style={[styles.appLocation, { color: theme.subText }]}>Bangalore • Bellandur</Text>
+            <Text style={[styles.appLocation, { color: theme.subText }]}>Hello Again! Let's Fill Your Cart!</Text>
           </View>
         </View>
 
@@ -57,7 +57,7 @@ export default function Header({
           style={[styles.searchInput, { color: theme.text }]}
         />
         <TouchableOpacity onPress={onFilterPress} style={styles.filterBtn}>
-          <Ionicons name="options-outline" size={18} color={colors.primary} />
+          <Ionicons name="options-outline" size={20} color={colors.primary} />
         </TouchableOpacity>
       </View>
     </View>
@@ -140,4 +140,5 @@ const styles = StyleSheet.create({
   filterBtn: {
     padding: 4,
   },
+  logoImage: { width: 50, height: 50 },
 });
